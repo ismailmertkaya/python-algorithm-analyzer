@@ -12,7 +12,7 @@ import math
 from typing import Callable
 
 
-# ─── Algorithms being tested ──────────────────────────────────────────────────
+
 
 def linear_search(arr: list, target: int) -> int:
     """O(n) — checks every element."""
@@ -94,7 +94,7 @@ def fibonacci_iterative(n: int) -> int:
     return b
 
 
-# ─── Measurement tools ────────────────────────────────────────────────────────
+
 
 def measure_time(func: Callable, *args) -> float:
     """Returns execution time in milliseconds."""
@@ -112,13 +112,11 @@ def run_experiment(name: str, func: Callable, sizes: list[int],
     times = []
     for n in sizes:
         inp = gen_input(n)
-        # Average over 3 runs to reduce noise
+       
         avg_time = sum(measure_time(func, inp) for _ in range(3)) / 3
         times.append(avg_time)
     return {"name": name, "sizes": sizes, "times": times}
 
-
-# ─── ASCII visualization ──────────────────────────────────────────────────────
 
 def ascii_bar_chart(results: list[dict], title: str) -> None:
     """Print a simple ASCII bar chart in the terminal."""
@@ -152,7 +150,7 @@ def predict_complexity(times: list[float], sizes: list[int]) -> str:
 
     ratios = []
     for i in range(1, len(times)):
-        if times[i - 1] > 0.001:  # avoid division by near-zero
+        if times[i - 1] > 0.001:  
             size_ratio = sizes[i] / sizes[i - 1]
             if size_ratio == 2:
                 ratios.append(times[i] / times[i - 1])
@@ -178,11 +176,11 @@ def main():
     print("║  Measures how runtimes grow with input size          ║")
     print("╚══════════════════════════════════════════════════════╝")
 
-    # ── Experiment 1: Search algorithms ──────────────────────────
+  
     search_sizes = [1000, 2000, 4000, 8000, 16000]
 
     def sorted_arr(n): return list(range(n))
-    def worst_case_target(n): return -1  # target not found → worst case
+    def worst_case_target(n): return -1  
 
     linear_results = run_experiment(
         "Linear Search O(n)",
@@ -203,7 +201,7 @@ def main():
         pred = predict_complexity(r["times"], r["sizes"])
         print(f"    {r['name']}: {pred}")
 
-    # ── Experiment 2: Sorting algorithms ─────────────────────────
+    
     sort_sizes = [200, 400, 800, 1600]
     random_arr = lambda n: random.sample(range(n * 10), n)
 
@@ -216,7 +214,7 @@ def main():
         pred = predict_complexity(r["times"], r["sizes"])
         print(f"    {r['name']}: {pred}")
 
-    # ── Experiment 3: Fibonacci comparison ───────────────────────
+ 
     fib_sizes_exp = [10, 12, 14, 16, 18, 20]
     fib_sizes_iter = [1000, 2000, 4000, 8000]
 
